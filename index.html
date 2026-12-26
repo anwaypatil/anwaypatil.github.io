@@ -346,28 +346,29 @@ document.querySelectorAll(".row[data-text]").forEach(row => {
   });
 });
 
-/* GitHub activity: public events, last 30 days. Hidden if GitHub can't be reached. */
+/* GitHub activity: commits to my own repos in the last 30 days. Hidden if GitHub can't be reached. */
 (async () => {
   try {
-    const res = await fetch("https://api.github.com/users/anwaypatil/events/public?per_page=100");
-    if (!res.ok) return;
-    const events = await res.json();
+    const gh = p => fetch("https://api.github.com" + p).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const repos = (await gh("/users/anwaypatil/repos?sort=pushed&per_page=10")).filter(r => !r.fork && r.pushed_at > since).slice(0, 6);
+    const lists = await Promise.all(repos.map(r => gh(`/repos/anwaypatil/${r.name}/commits?since=${since}&per_page=100`).then(cs => cs.map(c => ({ repo: r.name, at: c.commit.author.date })), () => [])));
+    const commits = lists.flat().sort((a, b) => b.at.localeCompare(a.at));
     const day = d => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Detroit" });
     const today = new Date();
     const days = [...Array(30)].map((_, i) => day(new Date(today.getTime() - (29 - i) * 864e5)));
     const counts = Object.fromEntries(days.map(d => [d, 0]));
-    const pushes = events.filter(e => e.type === "PushEvent" || e.type === "CreateEvent");
-    pushes.forEach(e => { const d = day(e.created_at); if (d in counts) counts[d]++; });
+    commits.forEach(c => { const d = day(c.at); if (d in counts) counts[d]++; });
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     if (!total) return;
     const max = Math.max(...Object.values(counts));
     const bars = document.getElementById("bars");
     bars.innerHTML = days.map((d, i) => `<i class="${counts[d] ? "c" : ""}" style="--b:${i};height:${counts[d] ? 20 + 80 * counts[d] / max : 10}%" title="${d}: ${counts[d]}"></i>`).join("");
     const countEl = document.getElementById("actCount");
-    const label = n => `${n} ${n === 1 ? "update" : "updates"}`;
+    const label = n => `${n} ${n === 1 ? "commit" : "commits"}`;
     countEl.textContent = label(calm ? total : 0);
-    const last = pushes[0];
-    if (last) document.getElementById("actLast").textContent = `Latest: ${last.repo.name.split("/")[1]}, ${new Date(last.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+    const last = commits[0];
+    document.getElementById("actLast").textContent = `Latest: ${last.repo}, ${new Date(last.at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Detroit" })}`;
     const sec = document.getElementById("activity");
     sec.hidden = false;
     // Bars grow and the count ticks up the first time the section scrolls into view.
