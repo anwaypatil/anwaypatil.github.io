@@ -92,6 +92,12 @@
   .lede p:first-child { color: var(--fg); }
   .lede a { color: var(--fg); border-bottom: 1px solid var(--line); transition: border-color .2s; }
   .lede a:hover { border-color: var(--accent); }
+  .lede { transition: height .42s var(--ease); }
+  .lede.busy { overflow: hidden; }
+  .lede.lede-out p { animation: lede-out .2s ease-in forwards; }
+  .lede.lede-out p + p { animation-delay: .04s; }
+  @keyframes lede-out { to { opacity: 0; filter: blur(5px); transform: translateY(-6px); } }
+  .lede p.lin { animation: rise .55s var(--ease) both, unblur .85s var(--ease) both; animation-delay: calc(var(--j) * 90ms + 40ms); }
 
   /* sections */
   section { margin-top: 64px; }
@@ -206,7 +212,7 @@
     </nav>
   </div>
 
-  <div class="lede">
+  <div class="lede" aria-live="polite">
     <p class="enter" style="--i:2"><b>Five years building secure, regulated systems at HSBC. Now learning how AI gets built, sold and actually adopted.</b></p>
     <p class="enter" style="--i:3">I'm an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, concentrating in AI with a strategy and technology focus. Before that I was a software engineer at HSBC in Hyderabad, working on database security and risk systems across 30 markets. I grew up in Latur, a small town in Maharashtra, and I like building small tools for people technology usually skips.</p>
   </div>
@@ -280,25 +286,58 @@
 
 <script>
 /* role switcher: the old role blurs away, the new one arrives letter by letter in shifting colours */
-const roles = [
-  "an MBA candidate",
-  "an ex-HSBC engineer",
-  "a weekend app builder",
-  "a home bartender",
-  "a badminton player",
-  "a Barça fan since 2008",
+const personas = [
+  { role: "an MBA candidate",
+    lead: "Five years building secure, regulated systems at HSBC. Now learning how AI gets built, sold and actually adopted.",
+    body: `I'm an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, concentrating in AI with a strategy and technology focus. Before that I was a software engineer at HSBC in Hyderabad, working on database security and risk systems across 30 markets. I grew up in Latur, a small town in Maharashtra, and I like building small tools for people technology usually skips.` },
+  { role: "an ex-HSBC engineer",
+    lead: "Almost five years at HSBC in Hyderabad, mostly keeping the bank's databases secure.",
+    body: `I was the first full-time engineer on the database security team and built the automation behind our logging and monitoring tools. I worked closely with audit and compliance, and my scripts produced the reports that went to cybersecurity. Before that I looked after credit risk systems that fed regulatory reporting. I joined through HSBC's Technology Graduate Programme.` },
+  { role: "a weekend app builder",
+    lead: "I build small tools for people I know, then see if they work for anyone else.",
+    body: `<a href="https://anwaypatil.github.io/clinic-diary/?demo" target="_blank" rel="noopener">Clinic Diary</a> started with my parents, who are psychiatrists in a small town in Maharashtra. <a href="https://anwaypatil.github.io/coffee-chats/" target="_blank" rel="noopener">Kettle</a> started as my own coffee-chat spreadsheet. I taught myself to code during a chemical engineering and physics degree at BITS Pilani, and these days I build with Claude.` },
+  { role: "a home bartender",
+    lead: "I try drinks to understand the places they come from.",
+    body: `I write about them on <a href="https://brewsandblends.substack.com" target="_blank" rel="noopener">Brews and Blends</a>, from caipirinhas in Paraty to civet coffee in Bali. At home I mix my own cocktails, caipirinhas included.` },
+  { role: "a badminton player",
+    lead: "I played badminton at state level growing up and won two regional titles.",
+    body: `I still play, these days in Ann Arbor. I'm also trying to get into American football, and I go hiking whenever the weather allows.` },
+  { role: "a Barça fan since 2008",
+    lead: "I've been an FC Barcelona fan since 2008.",
+    body: `Now I have Michigan football season tickets too, so fall Saturdays go to the Big House and the tailgates. I'm still learning the rules.` },
 ];
+const roles = personas.map(p => p.role);
 const tones = ["#e86fd0", "#ff7a45", "#ffc53d", "#9fb3ff", "#5b8def"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const escH = c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] || c);
 let ri = 0, busy = false;
 const roleBtn = document.getElementById("roleBtn"), rt = roleBtn.querySelector(".rt"), hint = document.getElementById("hint");
+const lede = document.querySelector(".lede");
+const ledeHTML = p => `<p class="lin" style="--j:0"><b>${p.lead}</b></p><p class="lin" style="--j:1">${p.body}</p>`;
+// The intro text blurs out, the box eases to its new height, and the new text rises in.
+function swapLede(p) {
+  if (calm) { lede.innerHTML = ledeHTML(p); return; }
+  const h0 = lede.offsetHeight;
+  lede.style.height = h0 + "px";
+  lede.classList.add("busy", "lede-out");
+  setTimeout(() => {
+    lede.classList.remove("lede-out");
+    lede.innerHTML = ledeHTML(p);
+    lede.style.height = "auto";
+    const h1 = lede.offsetHeight;
+    lede.style.height = h0 + "px";
+    void lede.offsetHeight;
+    lede.style.height = h1 + "px";
+    setTimeout(() => { lede.style.height = ""; lede.classList.remove("busy"); }, 460);
+  }, 230);
+}
 const letters = str => [...str].map((c, k) => `<span class="ch" style="--k:${k};--c:${tones[k % tones.length]}">${c === " " ? "&nbsp;" : escH(c)}</span>`).join("");
 roleBtn.addEventListener("click", () => {
   if (busy) return;
   hint.classList.add("used");
   const next = roles[ri = (ri + 1) % roles.length];
   roleBtn.setAttribute("aria-label", `Current role: ${next}. Tap to switch.`);
+  swapLede(personas[ri]);
   if (calm) { rt.textContent = next; return; }
   busy = true;
   const w0 = roleBtn.offsetWidth;
