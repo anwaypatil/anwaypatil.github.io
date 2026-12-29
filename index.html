@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anway Patil</title>
 <meta name="claude:search" content="A one-page personal portfolio site with a short intro, a list of past work with key results, live side projects and recent writing. Minimal single-column layout with light and dark themes, hover previews of each project and a small chart of recent GitHub activity. Similar to a designer or product manager's personal homepage.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e3a857'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' text-anchor='middle' fill='%23121212'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' text-anchor='middle' fill='%23ededed'%3EAP%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Anway Patil: MBA candidate at Michigan Ross, former HSBC engineer, building small tools for people tech usually skips.">
 <meta property="og:title" content="Anway Patil">
 <meta property="og:description" content="MBA candidate at Michigan Ross, former HSBC engineer, building small tools for people tech usually skips.">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#0e0e0e">
 <script>
   // Pick the theme before first paint to avoid a flash.
   (function () {
@@ -20,19 +20,19 @@
 </script>
 <style>
   :root {
-    --bg: #121212; --fg: #ececec; --muted: #8b8b8b; --faint: #5c5c5c; --line: #262626; --hover: #1c1c1c;
-    --accent: #e3a857; --accent-soft: rgba(227,168,87,.14); --card: #1a1a1a;
+    --bg: #0e0e0e; --fg: #ededed; --muted: #8f8f8f; --faint: #5b5b5b; --line: #242424; --hover: #181818;
+    --accent: #5b8def; --accent-soft: rgba(91,141,239,.14); --card: #161616; --pill: rgba(255,255,255,.08); --pill-h: rgba(255,255,255,.13);
   }
   [data-theme="light"] {
-    --bg: #faf8f5; --fg: #1d1b19; --muted: #6f6a64; --faint: #a39d95; --line: #e8e3dc; --hover: #f1ede7;
-    --accent: #b5701c; --accent-soft: rgba(181,112,28,.12); --card: #ffffff;
+    --bg: #fafafa; --fg: #171717; --muted: #6b6b6b; --faint: #a3a3a3; --line: #e7e7e7; --hover: #f0f0f0;
+    --accent: #2f6fde; --accent-soft: rgba(47,111,222,.1); --card: #ffffff; --pill: rgba(0,0,0,.06); --pill-h: rgba(0,0,0,.1);
   }
   :root { --ease: cubic-bezier(.22, 1, .36, 1); }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background: var(--bg); color: var(--fg);
-    font: 15px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; transition: background .2s, color .2s;
   }
   a { color: inherit; text-decoration: none; }
@@ -41,38 +41,41 @@
   main { max-width: 600px; margin: 0 auto; padding: 96px 24px 64px; position: relative; }
 
   /* intro */
-  .intro { display: flex; flex-direction: column; gap: 18px; }
-  .who { display: flex; gap: 14px; align-items: center; min-width: 0; flex: 1; }
-  .links { flex-shrink: 0; }
-  .mono {
-    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
-    background: var(--accent-soft); color: var(--accent); font: 600 16px/1 Georgia, "Iowan Old Style", serif; letter-spacing: .5px;
-    border: 1px solid var(--line);
-  }
-  .who h1 { font-size: 16px; font-weight: 600; margin: 0; }
+  .intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .who { display: flex; gap: 14px; align-items: center; min-width: 0; }
+  .avatar { width: 54px; height: 54px; flex-shrink: 0; color: var(--fg); transition: transform .4s var(--ease); }
+  .avatar:hover { transform: translateY(-2px) rotate(-3deg); }
+  .avatar .steam { stroke: var(--accent); stroke-dasharray: 3 3; animation: steam 1.6s linear infinite; }
+  @keyframes steam { to { stroke-dashoffset: -12; } }
+  .who h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -.1px; }
   .role { color: var(--muted); }
   .role button {
-    font: inherit; color: var(--fg); background: var(--accent-soft); border: none; border-radius: 6px; padding: 0 8px; cursor: pointer;
-    white-space: nowrap; margin: 0 4px; display: inline-block; overflow: hidden; vertical-align: bottom;
+    font: inherit; color: var(--fg); background: var(--pill); border: none; border-radius: 6px; padding: 0 8px; cursor: pointer;
+    white-space: nowrap; margin: 0 6px 0 4px; display: inline-block; overflow: hidden; vertical-align: bottom;
     transition: width .32s var(--ease), background .15s;
   }
-  .role button:hover { background: rgba(227,168,87,.22); }
+  .role button:hover { background: var(--pill-h); }
+  .role .ch { display: inline-block; animation: ch-in .55s var(--ease) both; animation-delay: calc(var(--k) * 22ms); }
+  @keyframes ch-in {
+    0% { opacity: 0; filter: blur(6px); transform: translateY(.4em); color: var(--c); }
+    55% { opacity: 1; filter: none; transform: none; color: var(--c); }
+  }
+  .hint {
+    font-size: 12px; white-space: nowrap; color: transparent;
+    background: linear-gradient(90deg, var(--faint) 0 38%, #e86fd0 44%, #ff7a45 48%, #ffc53d 52%, #9fb3ff 56%, var(--faint) 62% 100%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    animation: hint 4.5s var(--ease) 1.4s infinite;
+  }
+  @keyframes hint { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+  .hint.used { animation: none; background: none; color: var(--faint); opacity: .7; }
+  .icons { display: flex; gap: 2px; flex-shrink: 0; margin-top: 4px; }
+  .icons a { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); transition: color .15s, background .15s, transform .15s ease-out; }
+  .icons a:hover { color: var(--fg); background: var(--hover); transform: scale(1.08); }
+  .icons svg { width: 17px; height: 17px; }
+  @media (max-width: 560px) { .intro { flex-direction: column; gap: 8px; } .icons { margin: 0 0 0 60px; } }
   .role .rt { display: inline-block; }
   .role .rt.out { animation: role-out .18s ease-in forwards; }
-  .role .rt.in { animation: role-in .4s var(--ease) both; }
-  .role .rt.sh {
-    background: linear-gradient(90deg, var(--fg) 0 35%, var(--accent) 50%, var(--fg) 65% 100%) 100% 0 / 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: role-in .4s var(--ease) both, sweep 1s var(--ease) .05s both;
-  }
   @keyframes role-out { to { opacity: 0; filter: blur(4px); transform: translateY(-.45em); } }
-  @keyframes role-in { from { opacity: 0; filter: blur(4px); transform: translateY(.45em); } }
-  @keyframes sweep { to { background-position: 0 0; } }
-  .role small { font-size: 12px; color: var(--faint); white-space: nowrap; }
-  .links { display: flex; gap: 16px; font-size: 13px; color: var(--muted); padding-left: 60px; }
-  @media (max-width: 560px) { .links { padding-left: 0; } }
-  .links a { transition: color .15s; }
-  .links a:hover { color: var(--fg); }
 
   /* entrance: each block rises, sharpens and fades in, one after another */
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
@@ -118,10 +121,13 @@
   .proj:hover .ic { transform: scale(1.06) rotate(-4deg); }
   .proj { align-items: center; }
   .proj .ic {
-    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center; font-size: 17px;
-    background: var(--card); border: 1px solid var(--line);
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center;
+    background: var(--card); border: 1px solid var(--line); color: var(--fg);
   }
   .proj .t { display: flex; gap: 12px; align-items: center; }
+  .proj .ic svg { width: 20px; height: 20px; }
+  .row .t b { transition: color .15s; }
+  .row:hover .t > b, .row:hover .t b { color: var(--fg); }
   .proj .t div { line-height: 1.45; }
   .proj .t .d { display: block; font-size: 14px; color: var(--muted); }
   @media (max-width: 560px) { .row { flex-direction: column; gap: 0; } .row .r { font-size: 13px; } .proj { flex-direction: row; } }
@@ -154,7 +160,7 @@
   .bars i { flex: 1; background: var(--line); border-radius: 3px; min-height: 4px; clip-path: inset(100% 0 0 0 round 3px); }
   .bars.go i { animation: grow .7s var(--ease) both; animation-delay: calc(var(--b) * 20ms); }
   @keyframes grow { from { clip-path: inset(100% 0 0 0 round 3px); } to { clip-path: inset(0 round 3px); } }
-  .bars i.c { background: var(--accent); }
+  .bars i.c { background: var(--accent); opacity: var(--o, 1); }
   .act-last { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
   footer { display: flex; justify-content: space-between; align-items: center; margin-top: 72px; color: var(--muted); font-size: 14px; }
@@ -174,17 +180,29 @@
 <main id="main">
   <div class="intro">
     <div class="who enter" style="--i:0">
-      <div class="mono" aria-hidden="true">AP</div>
+      <svg class="avatar" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 16 54 28 32 40 10 28Z" fill="var(--card)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M10 28v14l22 12V40Z" fill="var(--hover)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M54 28v14L32 54V40Z" fill="var(--line)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M25.5 21v5.5c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V21" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+        <ellipse cx="32" cy="21" rx="6.5" ry="3.2" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M38.5 22.5c2.6 0 3.6 3.6.4 4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="steam" d="M30 15c-1.6-1.8 1.6-3.2 0-5.2M34.5 15c-1.6-1.8 1.6-3.2 0-5.2" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
       <div>
         <h1>Anway Patil</h1>
-        <div class="role">is <button id="roleBtn" type="button" aria-live="polite"><span class="rt">an MBA candidate at Michigan Ross</span></button><small>Tap to switch ⇄</small></div>
+        <div class="role">is <button id="roleBtn" type="button" aria-label="Current role: an MBA candidate. Tap to switch."><span class="rt">an MBA candidate</span></button><span class="hint" id="hint">Tap to switch ⇄</span></div>
       </div>
     </div>
-    <nav class="links enter" style="--i:1" aria-label="Contact">
-      <a href="https://www.linkedin.com/in/anwaypatil25" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:anway@umich.edu">Email</a>
-      <a href="https://github.com/anwaypatil" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://brewsandblends.substack.com" target="_blank" rel="noopener">Substack</a>
+    <nav class="icons enter" style="--i:1" aria-label="Contact">
+      <a href="https://www.linkedin.com/in/anwaypatil25" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></a>
+      <a href="mailto:anway@umich.edu" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <a href="https://github.com/anwaypatil" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a>
+      <a href="https://brewsandblends.substack.com" target="_blank" rel="noopener" aria-label="Substack" title="Brews and Blends on Substack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></a>
     </nav>
   </div>
 
@@ -215,17 +233,17 @@
     <div class="list">
       <div class="row proj" data-img="assets/clinic.jpg"
          data-text="Built for my parents, who are psychiatrists. Medicines carry over between visits, reminders stay discreet, and it works in Marathi.">
-        <div class="t"><div class="ic" aria-hidden="true">🩺</div><div><a class="stretch" href="https://anwaypatil.github.io/clinic-diary/?demo" target="_blank" rel="noopener"><b>Clinic Diary</b></a><span class="tag live">Live</span><span class="d">Appointments and patient notes for a small psychiatry practice</span></div></div>
+        <div class="t"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M12 12.5v5M9.5 15h5"/></svg></div><div><a class="stretch" href="https://anwaypatil.github.io/clinic-diary/?demo" target="_blank" rel="noopener"><b>Clinic Diary</b></a><span class="tag live">Live</span><span class="d">Appointments and patient notes for a small psychiatry practice</span></div></div>
         <div class="r"><a href="https://github.com/anwaypatil/clinic-diary" target="_blank" rel="noopener">code <span class="arr">↗</span></a></div>
       </div>
       <div class="row proj" data-img="assets/kettle.jpg"
          data-text="Started as my own coffee-chat spreadsheet. Shows who's going cold and pulls together everyone I've met at a firm before an interview.">
-        <div class="t"><div class="ic" aria-hidden="true">☕</div><div><a class="stretch" href="https://anwaypatil.github.io/coffee-chats/" target="_blank" rel="noopener"><b>Kettle</b></a><span class="tag live">Live</span><span class="d">A coffee-chat tracker that keeps your network warm</span></div></div>
+        <div class="t"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3"/></svg></div><div><a class="stretch" href="https://anwaypatil.github.io/coffee-chats/" target="_blank" rel="noopener"><b>Kettle</b></a><span class="tag live">Live</span><span class="d">A coffee-chat tracker that keeps your network warm</span></div></div>
         <div class="r"><a href="https://github.com/anwaypatil/coffee-chats" target="_blank" rel="noopener">code <span class="arr">↗</span></a></div>
       </div>
       <div class="row proj" data-stat="🍹"
          data-text="A newsletter about the drinks I try on my travels and the places they come from.">
-        <div class="t"><div class="ic" aria-hidden="true">🍹</div><div><a class="stretch" href="https://brewsandblends.substack.com" target="_blank" rel="noopener"><b>Brews and Blends</b></a><span class="tag live">Live</span><span class="d">Reviewing cocktails as a way into new cultures</span></div></div>
+        <div class="t"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8Z"/><path d="M12 12v7M8 20h8M15 7l4-4"/></svg></div><div><a class="stretch" href="https://brewsandblends.substack.com" target="_blank" rel="noopener"><b>Brews and Blends</b></a><span class="tag live">Live</span><span class="d">Reviewing cocktails as a way into new cultures</span></div></div>
         <div class="r">Substack <span class="arr">↗</span></div>
       </div>
     </div>
@@ -261,38 +279,41 @@
 </main>
 
 <script>
-/* role switcher */
+/* role switcher: the old role blurs away, the new one arrives letter by letter in shifting colours */
 const roles = [
-  "an MBA candidate at Michigan Ross",
-  "a former HSBC engineer",
+  "an MBA candidate",
+  "an ex-HSBC engineer",
   "a weekend app builder",
   "a home bartender",
-  "a state-level badminton player, once",
+  "a badminton player",
   "a Barça fan since 2008",
 ];
+const tones = ["#e86fd0", "#ff7a45", "#ffc53d", "#9fb3ff", "#5b8def"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const escH = c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] || c);
 let ri = 0, busy = false;
-const roleBtn = document.getElementById("roleBtn"), rt = roleBtn.querySelector(".rt");
+const roleBtn = document.getElementById("roleBtn"), rt = roleBtn.querySelector(".rt"), hint = document.getElementById("hint");
+const letters = str => [...str].map((c, k) => `<span class="ch" style="--k:${k};--c:${tones[k % tones.length]}">${c === " " ? "&nbsp;" : escH(c)}</span>`).join("");
 roleBtn.addEventListener("click", () => {
   if (busy) return;
+  hint.classList.add("used");
   const next = roles[ri = (ri + 1) % roles.length];
+  roleBtn.setAttribute("aria-label", `Current role: ${next}. Tap to switch.`);
   if (calm) { rt.textContent = next; return; }
   busy = true;
   const w0 = roleBtn.offsetWidth;
   roleBtn.style.width = w0 + "px";
-  rt.classList.remove("in", "sh");
   rt.classList.add("out");
   rt.addEventListener("animationend", () => {
+    rt.classList.remove("out");
     rt.textContent = next;
     roleBtn.style.width = "auto";
-    const w1 = roleBtn.offsetWidth;            // width the new text needs
+    const w1 = roleBtn.offsetWidth;            // width the new role needs
     roleBtn.style.width = w0 + "px";
-    void roleBtn.offsetWidth;                  // commit the old width, then animate to the new one
+    void roleBtn.offsetWidth;                  // commit the old width, then glide to the new one
     roleBtn.style.width = w1 + "px";
-    rt.classList.remove("out");
-    void rt.offsetWidth;
-    rt.classList.add("in", "sh");
-    setTimeout(() => { roleBtn.style.width = ""; busy = false; }, 420);
+    rt.innerHTML = letters(next);
+    setTimeout(() => { roleBtn.style.width = ""; busy = false; }, 320 + next.length * 22);
   }, { once: true });
 });
 
@@ -367,7 +388,7 @@ document.querySelectorAll(".row[data-text]").forEach(row => {
     if (!total) return;
     const max = Math.max(...Object.values(counts));
     const bars = document.getElementById("bars");
-    bars.innerHTML = days.map((d, i) => `<i class="${counts[d] ? "c" : ""}" style="--b:${i};height:${counts[d] ? 20 + 80 * counts[d] / max : 10}%" title="${d}: ${counts[d]}"></i>`).join("");
+    bars.innerHTML = days.map((d, i) => `<i class="${counts[d] ? "c" : ""}" style="--b:${i};--o:${counts[d] ? (.45 + .55 * counts[d] / max).toFixed(2) : 1};height:${counts[d] ? 20 + 80 * counts[d] / max : 10}%" title="${d}: ${counts[d]}"></i>`).join("");
     const countEl = document.getElementById("actCount");
     const label = n => `${n} ${n === 1 ? "commit" : "commits"}`;
     countEl.textContent = label(calm ? total : 0);
