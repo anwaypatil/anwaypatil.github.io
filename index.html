@@ -6,7 +6,7 @@
 <title>Anway Patil</title>
 <meta name="claude:search" content="A one-page personal portfolio site with a short intro, a list of past work with key results, live side projects and recent writing. Minimal single-column layout with light and dark themes, hover previews of each project and a small chart of recent GitHub activity. Similar to a designer or product manager's personal homepage.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' text-anchor='middle' fill='%23ededed'%3EAP%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Anway Patil: MBA candidate at Michigan Ross, former HSBC engineer, building small tools for people tech usually skips.">
+<meta name="description" content="Anway Patil builds software for people technology usually skips. MBA candidate at Michigan Ross, former HSBC engineer, looking for summer 2027 internships in strategy consulting and AI product.">
 <meta property="og:title" content="Anway Patil">
 <meta property="og:description" content="MBA candidate at Michigan Ross, former HSBC engineer, building small tools for people tech usually skips.">
 <meta name="theme-color" content="#0e0e0e">
@@ -93,6 +93,11 @@
   .lede a { color: var(--fg); border-bottom: 1px solid var(--line); transition: border-color .2s; }
   .lede a:hover { border-color: var(--accent); }
   .lede { transition: height .42s var(--ease); }
+  .ask { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .ask .dot { display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; background: #3fb950; animation: ping 2.2s ease-out infinite; vertical-align: middle; }
+  .ask a { white-space: nowrap; margin-left: 4px; }
+  .ask a:not(.x) { color: var(--fg); border-bottom: 1px solid var(--line); transition: border-color .2s; }
+  .ask a:hover { border-color: var(--accent); }
   .lede.busy { overflow: hidden; }
   .lede.lede-out p { animation: lede-out .2s ease-in forwards; }
   .lede.lede-out p + p { animation-delay: .04s; }
@@ -213,14 +218,17 @@
   </div>
 
   <div class="lede" aria-live="polite">
-    <p class="enter" style="--i:2"><b>Five years building secure, regulated systems at HSBC. Now learning how AI gets built, sold and actually adopted.</b></p>
-    <p class="enter" style="--i:3">I'm an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, concentrating in AI with a strategy and technology focus. Before that I was a software engineer at HSBC in Hyderabad, working on database security and risk systems across 30 markets. I grew up in Latur, a small town in Maharashtra, and I like building small tools for people technology usually skips.</p>
+    <p class="enter" style="--i:2"><b>I build software for people technology usually skips.</b></p>
+    <p class="enter" style="--i:3">It started in Latur, a small town in Maharashtra, watching my parents try to move their medical practice off paper. Since then I spent almost five years as a software engineer at HSBC, working on database security and risk systems across 30 markets. Now I&#39;m an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, focusing on AI and strategy.</p>
   </div>
+
+  <p class="ask enter" style="--i:4"><span class="dot" aria-hidden="true"></span>Looking for summer 2027 internships in strategy consulting and AI product.
+    <a href="mailto:anway@umich.edu?subject=Hello%20from%20your%20site">Email me <span class="arr">↗</span></a></p>
 
   <div class="preview" id="preview" aria-hidden="true"><div class="img" id="pvImg"></div><p id="pvText"></p></div>
 
-  <section id="work" style="--s:4">
-    <h2 class="enter" style="--i:4">Work</h2>
+  <section id="work" style="--s:5">
+    <h2 class="enter" style="--i:5">Work</h2>
     <div class="list">
       <div class="row" data-stat="5,000 hrs" data-text="Automated 10 security workflows across the logging and monitoring stack, saving 5,000 manual hours a month.">
         <div class="t"><b>HSBC</b>, <span>database security for a 10,000-server estate</span></div><div class="r">5,000 hrs/month saved</div>
@@ -234,8 +242,8 @@
     </div>
   </section>
 
-  <section id="projects" style="--s:7">
-    <h2 class="enter" style="--i:7">Projects</h2>
+  <section id="projects" style="--s:8">
+    <h2 class="enter" style="--i:8">Projects</h2>
     <div class="list">
       <div class="row proj" data-img="assets/clinic.jpg"
          data-text="Built for my parents, who are psychiatrists. Medicines carry over between visits, reminders stay discreet, and it works in Marathi.">
@@ -255,8 +263,8 @@
     </div>
   </section>
 
-  <section id="writing" style="--s:11">
-    <h2 class="enter" style="--i:11">Writing</h2>
+  <section id="writing" style="--s:12">
+    <h2 class="enter" style="--i:12">Writing</h2>
     <div class="list">
       <a class="row" href="https://brewsandblends.substack.com/p/kopi-luwak" target="_blank" rel="noopener" data-img="assets/blog/kopi-luwak-tray.jpg"
          data-text="Tried the famous civet coffee at a plantation in Bali. Loved the taste, didn't love the cages.">
@@ -288,8 +296,8 @@
 /* role switcher: the old role blurs away, the new one arrives letter by letter in shifting colours */
 const personas = [
   { role: "an MBA candidate",
-    lead: "Five years building secure, regulated systems at HSBC. Now learning how AI gets built, sold and actually adopted.",
-    body: `I'm an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, concentrating in AI with a strategy and technology focus. Before that I was a software engineer at HSBC in Hyderabad, working on database security and risk systems across 30 markets. I grew up in Latur, a small town in Maharashtra, and I like building small tools for people technology usually skips.` },
+    lead: "I build software for people technology usually skips.",
+    body: `It started in Latur, a small town in Maharashtra, watching my parents try to move their medical practice off paper. Since then I spent almost five years as a software engineer at HSBC, working on database security and risk systems across 30 markets. Now I'm an MBA candidate at <a href="https://michiganross.umich.edu" target="_blank" rel="noopener">Michigan Ross</a>, focusing on AI and strategy.` },
   { role: "an ex-HSBC engineer",
     lead: "Almost five years at HSBC in Hyderabad, mostly keeping the bank's databases secure.",
     body: `I was the first full-time engineer on the database security team and built the automation behind our logging and monitoring tools. I worked closely with audit and compliance, and my scripts produced the reports that went to cybersecurity. Before that I looked after credit risk systems that fed regulatory reporting. I joined through HSBC's Technology Graduate Programme.` },
