@@ -43,10 +43,8 @@
   /* intro */
   .intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .who { display: flex; gap: 14px; align-items: center; min-width: 0; }
-  .avatar { width: 54px; height: 54px; flex-shrink: 0; color: var(--fg); transition: transform .4s var(--ease); }
-  .avatar:hover { transform: translateY(-2px) rotate(-3deg); }
-  .avatar .steam { stroke: var(--accent); stroke-dasharray: 3 3; animation: steam 1.6s linear infinite; }
-  @keyframes steam { to { stroke-dashoffset: -12; } }
+  .avatar { width: 54px; height: 54px; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: var(--card); box-shadow: 0 0 0 1px var(--line); transition: transform .4s var(--ease), box-shadow .3s; }
+  .avatar:hover { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 0 0 2px var(--accent); }
   .who h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -.1px; }
   .role { color: var(--muted); }
   .role button {
@@ -191,15 +189,7 @@
 <main id="main">
   <div class="intro">
     <div class="who enter" style="--i:0">
-      <svg class="avatar" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 16 54 28 32 40 10 28Z" fill="var(--card)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M10 28v14l22 12V40Z" fill="var(--hover)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M54 28v14L32 54V40Z" fill="var(--line)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M25.5 21v5.5c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V21" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
-        <ellipse cx="32" cy="21" rx="6.5" ry="3.2" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1.4"/>
-        <path d="M38.5 22.5c2.6 0 3.6 3.6.4 4.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path class="steam" d="M30 15c-1.6-1.8 1.6-3.2 0-5.2M34.5 15c-1.6-1.8 1.6-3.2 0-5.2" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
+      <img class="avatar" src="assets/anway.jpg" alt="Anway Patil" width="54" height="54" decoding="async">
       <div>
         <h1>Anway Patil</h1>
         <div class="role">is <button id="roleBtn" type="button" aria-label="Current role: an MBA candidate. Tap to switch."><span class="rt">an MBA candidate</span></button><span class="hint" id="hint">Tap to switch ⇄</span></div>
